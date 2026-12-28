@@ -27,8 +27,12 @@ jobs:
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
       - name: Set up examples
-        run: |-
-          git clone https://github.com/puppetlabs/puppet.git examples/puppet --single-branch --depth=1 --filter=blob:none
+        uses: actions/checkout@v7
+        with:
+          repository: puppetlabs/puppet
+          ref: e227c27540975c25aa22d533a52424a9d2fc886a
+          path: examples/puppet
+          filter: blob:none
       - name: Parse examples
         uses: tree-sitter/parse-action@v5
         with:

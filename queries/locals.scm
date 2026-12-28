@@ -1,5 +1,4 @@
 ; Scopes
-
 [
   (block)
   (defined_resource_type)
@@ -16,31 +15,50 @@
 ] @scope
 
 ; References
-
 [
   (identifier)
   (class_identifier)
-  (variable) 
+  (variable)
 ] @reference
 
 ; Definitions
-
-(attribute [(identifier) (variable)] @definition.field)
+(attribute
+  [
+    (identifier)
+    (variable)
+  ] @definition.field)
 
 (function_declaration
-  [(identifier) (class_identifier)] @definition.function)
+  [
+    (identifier)
+    (class_identifier)
+  ] @definition.function)
 
-(include_statement [(identifier) (class_identifier)] @definition.import)
+(include_statement
+  [
+    (identifier)
+    (class_identifier)
+  ] @definition.import)
 
-(parameter (variable) @definition.parameter)
+(parameter
+  (variable) @definition.parameter)
 
 (class_definition
-  [(identifier) (class_identifier)] @definition.type)
+  [
+    (identifier)
+    (class_identifier)
+  ] @definition.type)
 
 (node_definition
-  (node_name (identifier) @definition.type))
+  (node_name
+    (identifier) @definition.type))
 
 (resource_declaration
-  [(identifier) (class_identifier)] @definition.type)
+  [
+    (identifier)
+    (class_identifier)
+  ] @definition.type)
 
-(assignment . (variable) @definition.var)
+(assignment
+  .
+  (variable) @definition.var)

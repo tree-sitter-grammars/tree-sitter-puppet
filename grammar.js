@@ -25,7 +25,7 @@ const PREC = {
   MEMBER: 13,
 };
 
-module.exports = grammar({
+export default grammar({
   name: 'puppet',
 
   conflicts: $ => [
